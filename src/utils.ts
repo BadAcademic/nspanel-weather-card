@@ -130,3 +130,9 @@ export function ensureCustomFont(url: string): void {
   style.textContent = `@font-face { font-family: 'NSPanelCustomFont'; src: url('${url}'); }`;
   document.head.appendChild(style);
 }
+
+export function resolveHour12(timeFormat?: string): boolean | undefined {
+  if (timeFormat === '12' || timeFormat === 'am_pm' || timeFormat === 'AM_PM') return true;
+  if (timeFormat === '24') return false;
+  return undefined;
+}

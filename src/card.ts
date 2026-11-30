@@ -1,8 +1,9 @@
 import { LitElement, html, nothing } from 'lit';
-import type { Align, ForecastDay, HomeAssistant, NSPanelCardConfig } from './types';
+import type { ForecastDay, HomeAssistant, NSPanelCardConfig } from './types';
 import { mergeConfig } from './defaults';
 import { resolveLang } from './localize';
-import { buildForecast, ensureCustomFont } from './utils';
+import { buildForecast, ensureCustomFont, resolveHour12 } from './utils';
+import { panelBackground, panelStyles, renderBlock } from './panel';
 import './blocks/clock';
 import './blocks/outdoor';
 import './blocks/indoor';
@@ -177,48 +178,23 @@ export class NSPanelWeatherCard extends LitElement {
     return 4;
   }
 
-  private _block(cfg: { x: number; y: number; align?: Align }, content: unknown) {
-    const transform =
-      cfg.align === 'center' ? 'translateX(-50%)' : cfg.align === 'right' ? 'translateX(-100%)' : 'none';
-    return html`<div class="blk" style="left:${cfg.x}px;top:${cfg.y}px;transform:${transform}">${content}</div>`;
-  }
-
   protected render() {
     const c = this._config;
     const lang = resolveLang(c.locale, this._hass?.locale?.language);
-    const timeFormat = this._hass?.locale?.time_format;
-    const hour12 =
-      timeFormat === '12' || timeFormat === 'am_pm' || timeFormat === 'AM_PM'
-        ? true
-        : timeFormat === '24'
-          ? false
-          : undefined;
+    const hour12 = resolveHour12(this._hass?.locale?.time_format);
     if (c.font.custom_font_url) ensureCustomFont(c.font.custom_font_url);
-    const font = `${c.font.custom_font_url ? "'NSPanelCustomFont', " : ''}${c.font.family}`;
     return html`
-      <style>
-        :host { display: block; }
-        .card {
-          position: relative;
-          overflow: hidden;
-          border-radius: 12px;
-          color: ${c.font.color};
-          font-family: ${font};
-          background-color: ${c.background.color};
-        }
-        .bg { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; opacity: ${c.background.opacity}; }
-        .blk { position: absolute; }
-      </style>
+      ${panelStyles(c)}
       <div class="card" style="width:${c.width}px;height:${c.height}px">
-        ${c.background.image ? html`<img class="bg" src=${c.background.image} alt="" />` : nothing}
+        ${panelBackground(c.background.image)}
         ${c.blocks.clock.enabled
-          ? this._block(
+          ? renderBlock(
               c.blocks.clock,
               html`<nspanel-clock .config=${c.blocks.clock} .lang=${lang} .hour12=${hour12}></nspanel-clock>`,
             )
           : nothing}
         ${c.blocks.outdoor.enabled
-          ? this._block(
+          ? renderBlock(
               c.blocks.outdoor,
               html`<nspanel-outdoor
                 .config=${c.blocks.outdoor}
@@ -228,7 +204,7 @@ export class NSPanelWeatherCard extends LitElement {
             )
           : nothing}
         ${c.blocks.indoor.enabled
-          ? this._block(
+          ? renderBlock(
               c.blocks.indoor,
               html`<nspanel-indoor
                 .config=${c.blocks.indoor}
@@ -238,7 +214,7 @@ export class NSPanelWeatherCard extends LitElement {
             )
           : nothing}
         ${c.blocks.forecast.enabled
-          ? this._block(
+          ? renderBlock(
               c.blocks.forecast,
               html`<nspanel-forecast
                 .config=${c.blocks.forecast}
@@ -249,10 +225,7 @@ export class NSPanelWeatherCard extends LitElement {
             )
           : nothing}
         ${c.blocks.buttons.enabled
-          ? this._block(
-              c.blocks.buttons,
-              html`<nspanel-buttons .config=${c.blocks.buttons}></nspanel-buttons>`,
-            )
+          ? renderBlock(c.blocks.buttons, html`<nspanel-buttons .config=${c.blocks.buttons}></nspanel-buttons>`)
           : nothing}
       </div>
     `;

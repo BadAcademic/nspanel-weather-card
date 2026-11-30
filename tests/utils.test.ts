@@ -8,6 +8,7 @@ import {
   formatDate,
   hexToRgb,
   normalizeCondition,
+  resolveHour12,
   rgbToHex,
   weekdayLong,
   weekdayShort,
@@ -129,5 +130,18 @@ describe('color helpers', () => {
     expect(rgbToHex([16, 20, 24])).toBe('#101418');
     expect(rgbToHex('#abcdef')).toBe('#abcdef');
     expect(rgbToHex(undefined)).toBe('');
+  });
+});
+
+describe('resolveHour12', () => {
+  it('maps explicit HA time formats', () => {
+    expect(resolveHour12('12')).toBe(true);
+    expect(resolveHour12('am_pm')).toBe(true);
+    expect(resolveHour12('AM_PM')).toBe(true);
+    expect(resolveHour12('24')).toBe(false);
+  });
+  it('returns undefined for language-driven formats', () => {
+    expect(resolveHour12('language')).toBeUndefined();
+    expect(resolveHour12(undefined)).toBeUndefined();
   });
 });

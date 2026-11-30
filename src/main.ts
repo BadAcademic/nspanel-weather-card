@@ -1,6 +1,7 @@
 import { NSPanelWeatherCard } from './card';
 import { NSPanelWeatherCardEditor } from './editor';
 import { NSPanelClimateCard } from './climate-card';
+import { NSPanelClimateCardEditor } from './climate-editor';
 
 declare global {
   interface Window {
@@ -21,6 +22,9 @@ if (!customElements.get('nspanel-weather-card-editor')) {
 }
 if (!customElements.get('nspanel-climate-card')) {
   customElements.define('nspanel-climate-card', NSPanelClimateCard);
+}
+if (!customElements.get('nspanel-climate-card-editor')) {
+  customElements.define('nspanel-climate-card-editor', NSPanelClimateCardEditor);
 }
 
 window.customCards = window.customCards ?? [];

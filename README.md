@@ -118,12 +118,12 @@ blocks:
     items:
       - icon: mdi:weather-partly-cloudy
         image: ""
-        label: Погода
+        label: Weather
         path: /nspanel/weather
         enabled: true
       - icon: mdi:thermostat
         image: ""
-        label: Климат
+        label: Climate
         path: /nspanel/climate
         enabled: true
     color: ""
@@ -153,22 +153,22 @@ blocks:
     show_title: true
     title: ""
     items:
-      - title: Кабинет
+      - title: Study
         icon: mdi:desk
         temp_entity: sensor.study_temperature
         humidity_entity: sensor.study_humidity
         enabled: true
-      - title: Спальня
+      - title: Bedroom
         icon: mdi:bed
         temp_entity: sensor.bedroom_temperature
         humidity_entity: sensor.bedroom_humidity
         enabled: true
-      - title: Кухня
+      - title: Kitchen
         icon: mdi:silverware-fork-knife
         temp_entity: sensor.kitchen_temperature
         humidity_entity: sensor.kitchen_humidity
         enabled: true
-      - title: Коридор
+      - title: Hallway
         icon: mdi:door
         temp_entity: sensor.hallway_temperature
         humidity_entity: sensor.hallway_humidity
@@ -182,10 +182,10 @@ blocks:
     active_path: /nspanel/climate
     items:
       - icon: mdi:weather-partly-cloudy
-        label: Погода
+        label: Weather
         path: /nspanel/weather
       - icon: mdi:thermostat
-        label: Климат
+        label: Climate
         path: /nspanel/climate
 ```
 

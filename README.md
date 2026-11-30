@@ -114,17 +114,17 @@ blocks:
     y: 408
     width: 480
     height: 72
-    active_path: ""
+    active_path: /nspanel/weather
     items:
       - icon: mdi:weather-partly-cloudy
         image: ""
         label: Погода
-        path: ""
+        path: /nspanel/weather
         enabled: true
       - icon: mdi:thermostat
         image: ""
         label: Климат
-        path: ""
+        path: /nspanel/climate
         enabled: true
     color: ""
 ```

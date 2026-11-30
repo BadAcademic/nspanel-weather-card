@@ -1,5 +1,5 @@
 import { LitElement, html } from 'lit';
-import type { ClimateBlocksConfig, ClimateCardConfig, HomeAssistant, RoomItem } from './types';
+import type { ClimateBlocksConfig, ClimateCardConfig, HomeAssistant } from './types';
 import { mergeClimateConfig } from './climate-defaults';
 import { localize, resolveLang, type Lang, type StringKey } from './localize';
 import {

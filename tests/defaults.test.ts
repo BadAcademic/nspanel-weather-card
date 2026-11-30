@@ -43,4 +43,10 @@ describe('mergeConfig', () => {
     expect(a.blocks.clock.x).toBe(1);
     expect(b.blocks.clock.x).toBe(24);
   });
+
+  it('defaults navigation paths between weather and climate panels', () => {
+    const c = mergeConfig({});
+    expect(c.blocks.buttons.active_path).toBe('/nspanel/weather');
+    expect(c.blocks.buttons.items.map((b) => b.path)).toEqual(['/nspanel/weather', '/nspanel/climate']);
+  });
 });

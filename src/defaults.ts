@@ -75,20 +75,20 @@ export const DEFAULT_CONFIG: NSPanelCardConfig = {
       y: 408,
       width: 480,
       height: 72,
-      active_path: '',
+      active_path: '/nspanel/weather',
       items: [
         {
           icon: 'mdi:weather-partly-cloudy',
           image: '',
           label: 'Погода',
-          path: '',
+          path: '/nspanel/weather',
           enabled: true,
         },
         {
           icon: 'mdi:thermostat',
           image: '',
           label: 'Климат',
-          path: '',
+          path: '/nspanel/climate',
           enabled: true,
         },
       ],
@@ -101,7 +101,7 @@ function isPlainObject(value: unknown): value is Record<string, unknown> {
   return value !== null && typeof value === 'object' && !Array.isArray(value) && !(value instanceof Date);
 }
 
-function deepMerge<T>(base: T, patch: unknown): T {
+export function deepMerge<T>(base: T, patch: unknown): T {
   if (!isPlainObject(patch)) return (patch === undefined ? base : patch) as T;
   const out: Record<string, unknown> = isPlainObject(base) ? { ...base } : {};
   for (const [key, value] of Object.entries(patch)) {

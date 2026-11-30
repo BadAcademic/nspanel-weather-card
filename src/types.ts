@@ -120,6 +120,47 @@ export interface BlocksConfig {
   buttons: ButtonsConfig;
 }
 
+export interface RoomItem {
+  title: string;
+  icon: string;
+  temp_entity: string;
+  humidity_entity: string;
+  enabled: boolean;
+}
+
+export interface RoomsConfig extends BlockBase {
+  width: number;
+  columns: number;
+  gap: number;
+  tile_height: number;
+  show_title: boolean;
+  title: string;
+  title_size: number;
+  room_title_size: number;
+  temp_size: number;
+  humidity_size: number;
+  show_humidity: boolean;
+  show_icon: boolean;
+  tile_color: string;
+  items: RoomItem[];
+}
+
+export interface ClimateBlocksConfig {
+  clock: ClockConfig;
+  rooms: RoomsConfig;
+  buttons: ButtonsConfig;
+}
+
+export interface ClimateCardConfig {
+  type?: string;
+  width: number;
+  height: number;
+  locale: LocaleSetting;
+  background: BackgroundConfig;
+  font: FontConfig;
+  blocks: ClimateBlocksConfig;
+}
+
 export interface NSPanelCardConfig {
   type?: string;
   width: number;

@@ -10,6 +10,8 @@ configurable from the Home Assistant visual editor.
 - Outdoor: temperature, humidity, pressure in mmHg, replaceable weather icon
 - Forecast: daily forecast row (icons + max/min) via `weather/subscribe_forecast`
 - Indoor: temperature and humidity from sensors
+- Climate panel: separate card `custom:nspanel-climate-card` with a 2×2 grid of
+  rooms (temperature, humidity, icon), configurable columns and room list
 - Bottom buttons: configurable list, navigation or placeholders
 - Background image, custom font (`@font-face` URL), per-block colors
 - Blocks can be disabled and positioned freely with X/Y
@@ -127,6 +129,70 @@ blocks:
     color: ""
 ```
 
+### Climate panel
+
+The climate panel is a separate card registered by the same resource:
+
+```yaml
+type: custom:nspanel-climate-card
+width: 480
+height: 480
+blocks:
+  clock:
+    enabled: true
+    x: 24
+    y: 16
+  rooms:
+    enabled: true
+    x: 24
+    y: 118
+    width: 432
+    columns: 2
+    gap: 12
+    tile_height: 112
+    show_title: true
+    title: ""
+    items:
+      - title: Кабинет
+        icon: mdi:desk
+        temp_entity: sensor.study_temperature
+        humidity_entity: sensor.study_humidity
+        enabled: true
+      - title: Спальня
+        icon: mdi:bed
+        temp_entity: sensor.bedroom_temperature
+        humidity_entity: sensor.bedroom_humidity
+        enabled: true
+      - title: Кухня
+        icon: mdi:silverware-fork-knife
+        temp_entity: sensor.kitchen_temperature
+        humidity_entity: sensor.kitchen_humidity
+        enabled: true
+      - title: Коридор
+        icon: mdi:door
+        temp_entity: sensor.hallway_temperature
+        humidity_entity: sensor.hallway_humidity
+        enabled: true
+  buttons:
+    enabled: true
+    x: 0
+    y: 408
+    width: 480
+    height: 72
+    active_path: /nspanel/climate
+    items:
+      - icon: mdi:weather-partly-cloudy
+        label: Погода
+        path: /nspanel/weather
+      - icon: mdi:thermostat
+        label: Климат
+        path: /nspanel/climate
+```
+
+Rooms are a free-form list: add, remove and reorder them in the visual editor.
+Empty or missing sensors show «—». Two views (`/nspanel/weather` and
+`/nspanel/climate`) plus these button paths give panel-to-panel navigation.
+
 ### Notes
 
 - `background.color` and per-block `color` are hex strings; an empty block color
@@ -138,6 +204,9 @@ blocks:
 - Buttons with an empty `path` are shown dimmed and do nothing (placeholders).
   Set `path` (e.g. `/weather-panel/0`) to navigate, and `active_path` to
   highlight the current panel.
+- Default button paths are `/nspanel/weather` and `/nspanel/climate`. If your
+  saved YAML sets `path: ""` explicitly, update it manually — defaults do not
+  override explicit values.
 
 ## Development
 

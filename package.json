@@ -1,6 +1,6 @@
 {
   "name": "nspanel-weather-card",
-  "version": "0.1.0",
+  "version": "0.2.0",
   "description": "Custom Lovelace weather card for Sonoff NSPanel 480x480",
   "type": "module",
   "license": "MIT",

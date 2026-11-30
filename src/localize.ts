@@ -56,6 +56,22 @@ interface Dictionary {
   forecastEntity: string;
   indoorTempEntity: string;
   indoorHumidityEntity: string;
+  climate: string;
+  rooms: string;
+  columns: string;
+  gap: string;
+  tileHeight: string;
+  tileColor: string;
+  showTitle: string;
+  panelTitle: string;
+  titleSize: string;
+  roomTitleSize: string;
+  humiditySize: string;
+  roomTitle: string;
+  roomIcon: string;
+  roomTempEntity: string;
+  roomHumidityEntity: string;
+  addRoom: string;
   activePath: string;
   buttonIcon: string;
   buttonImage: string;
@@ -120,6 +136,22 @@ export const STRINGS: Record<Lang, Dictionary> = {
     forecastEntity: 'Погодная сущность (пусто = как у улицы)',
     indoorTempEntity: 'Датчик температуры',
     indoorHumidityEntity: 'Датчик влажности',
+    climate: 'Климат',
+    rooms: 'Комнаты',
+    columns: 'Колонок (1–4)',
+    gap: 'Отступ между плитками (px)',
+    tileHeight: 'Высота плитки (px)',
+    tileColor: 'Цвет плитки (CSS)',
+    showTitle: 'Показывать заголовок',
+    panelTitle: 'Заголовок панели (пусто = «Климат»)',
+    titleSize: 'Размер заголовка (px)',
+    roomTitleSize: 'Размер названия комнаты (px)',
+    humiditySize: 'Размер влажности (px)',
+    roomTitle: 'Название комнаты',
+    roomIcon: 'Иконка комнаты',
+    roomTempEntity: 'Датчик температуры',
+    roomHumidityEntity: 'Датчик влажности',
+    addRoom: 'Добавить комнату',
     activePath: 'Активный путь (для подсветки)',
     buttonIcon: 'Иконка (mdi)',
     buttonImage: 'Картинка (URL, вместо иконки)',
@@ -198,6 +230,22 @@ export const STRINGS: Record<Lang, Dictionary> = {
     forecastEntity: 'Weather entity (empty = same as outdoor)',
     indoorTempEntity: 'Temperature sensor',
     indoorHumidityEntity: 'Humidity sensor',
+    climate: 'Climate',
+    rooms: 'Rooms',
+    columns: 'Columns (1–4)',
+    gap: 'Gap between tiles (px)',
+    tileHeight: 'Tile height (px)',
+    tileColor: 'Tile color (CSS)',
+    showTitle: 'Show title',
+    panelTitle: 'Panel title (empty = "Climate")',
+    titleSize: 'Title size (px)',
+    roomTitleSize: 'Room title size (px)',
+    humiditySize: 'Humidity size (px)',
+    roomTitle: 'Room name',
+    roomIcon: 'Room icon',
+    roomTempEntity: 'Temperature sensor',
+    roomHumidityEntity: 'Humidity sensor',
+    addRoom: 'Add room',
     activePath: 'Active path (for highlighting)',
     buttonIcon: 'Icon (mdi)',
     buttonImage: 'Image (URL, instead of icon)',

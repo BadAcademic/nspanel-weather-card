@@ -26,6 +26,17 @@ describe('localize', () => {
   });
 });
 
+describe('climate strings', () => {
+  it('has climate panel labels in both languages', () => {
+    expect(localize('ru', 'climate')).toBe('Климат');
+    expect(localize('en', 'climate')).toBe('Climate');
+    expect(localize('ru', 'addRoom')).toBe('Добавить комнату');
+    expect(localize('en', 'addRoom')).toBe('Add room');
+    expect(localize('en', 'roomTempEntity')).toBe('Temperature sensor');
+    expect(localize('ru', 'roomHumidityEntity')).toBe('Датчик влажности');
+  });
+});
+
 describe('conditionLabel', () => {
   it('localizes weather conditions', () => {
     expect(conditionLabel('ru', 'partlycloudy')).toBe('Переменная облачность');

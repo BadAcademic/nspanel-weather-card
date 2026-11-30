@@ -17,6 +17,7 @@ describe('custom element registration', () => {
     await import('../src/blocks/indoor');
     await import('../src/blocks/forecast');
     await import('../src/blocks/buttons');
+    await import('../src/blocks/rooms');
   });
 
   it('registers every block element', () => {
@@ -26,6 +27,7 @@ describe('custom element registration', () => {
       'nspanel-indoor',
       'nspanel-forecast',
       'nspanel-buttons',
+      'nspanel-rooms',
     ]) {
       expect(defines.get(tag)).toBeTruthy();
     }

@@ -32,6 +32,12 @@ const demoForecast = [
   { datetime: tomorrow(3), condition: 'snowy', temperature: 1, templow: -4 },
 ];
 
+const sensor = (entityId: string, state: string, unit: string) => ({
+  entity_id: entityId,
+  state,
+  attributes: { unit_of_measurement: unit },
+});
+
 const hass: Record<string, unknown> = {
   locale: { language: 'ru', time_format: '24' },
   states: {
@@ -40,16 +46,16 @@ const hass: Record<string, unknown> = {
       state: 'partlycloudy',
       attributes: { temperature: 8.3, humidity: 72, pressure: 1012 },
     },
-    'sensor.indoor_temperature': {
-      entity_id: 'sensor.indoor_temperature',
-      state: '21.4',
-      attributes: { unit_of_measurement: '°C' },
-    },
-    'sensor.indoor_humidity': {
-      entity_id: 'sensor.indoor_humidity',
-      state: '45',
-      attributes: { unit_of_measurement: '%' },
-    },
+    'sensor.indoor_temperature': sensor('sensor.indoor_temperature', '21.4', '°C'),
+    'sensor.indoor_humidity': sensor('sensor.indoor_humidity', '45', '%'),
+    'sensor.study_temperature': sensor('sensor.study_temperature', '21.4', '°C'),
+    'sensor.study_humidity': sensor('sensor.study_humidity', '45', '%'),
+    'sensor.bedroom_temperature': sensor('sensor.bedroom_temperature', '20.8', '°C'),
+    'sensor.bedroom_humidity': sensor('sensor.bedroom_humidity', '52', '%'),
+    'sensor.kitchen_temperature': sensor('sensor.kitchen_temperature', '22.1', '°C'),
+    'sensor.kitchen_humidity': sensor('sensor.kitchen_humidity', '48', '%'),
+    'sensor.hallway_temperature': sensor('sensor.hallway_temperature', '19.6', '°C'),
+    'sensor.hallway_humidity': sensor('sensor.hallway_humidity', '41', '%'),
   },
   connection: {
     subscribeMessage: async (callback: (message: unknown) => void) => {
@@ -60,13 +66,54 @@ const hass: Record<string, unknown> = {
   callWS: async () => ({ forecast: demoForecast }),
 };
 
-const card = document.createElement('nspanel-weather-card') as HTMLElement & {
-  setConfig: (config: unknown) => void;
-  hass: unknown;
+type CardElement = HTMLElement & { setConfig: (config: unknown) => void; hass: unknown };
+
+const weatherCard = document.createElement('nspanel-weather-card') as CardElement;
+weatherCard.setConfig({});
+weatherCard.hass = hass;
+document.getElementById('root')!.append(weatherCard);
+
+const climateConfig = {
+  blocks: {
+    rooms: {
+      items: [
+        {
+          title: 'Кабинет',
+          icon: 'mdi:desk',
+          temp_entity: 'sensor.study_temperature',
+          humidity_entity: 'sensor.study_humidity',
+          enabled: true,
+        },
+        {
+          title: 'Спальня',
+          icon: 'mdi:bed',
+          temp_entity: 'sensor.bedroom_temperature',
+          humidity_entity: 'sensor.bedroom_humidity',
+          enabled: true,
+        },
+        {
+          title: 'Кухня',
+          icon: 'mdi:silverware-fork-knife',
+          temp_entity: 'sensor.kitchen_temperature',
+          humidity_entity: 'sensor.kitchen_humidity',
+          enabled: true,
+        },
+        {
+          title: 'Коридор',
+          icon: 'mdi:door',
+          temp_entity: 'sensor.hallway_temperature',
+          humidity_entity: 'sensor.hallway_humidity',
+          enabled: true,
+        },
+      ],
+    },
+  },
 };
-card.setConfig({});
-card.hass = hass;
-document.getElementById('root')!.append(card);
+
+const climateCard = document.createElement('nspanel-climate-card') as CardElement;
+climateCard.setConfig(climateConfig);
+climateCard.hass = hass;
+document.getElementById('climate-root')!.append(climateCard);
 
 class HaFormStub extends HTMLElement {
   private _data: FormValue = {};
@@ -129,13 +176,18 @@ if (!customElements.get('ha-form')) {
   customElements.define('ha-form', HaFormStub);
 }
 
-const editor = document.createElement('nspanel-weather-card-editor') as HTMLElement & {
-  setConfig: (config: unknown) => void;
-  hass: unknown;
-};
-editor.setConfig({});
-editor.hass = hass;
-editor.addEventListener('config-changed', (ev) => {
-  card.setConfig((ev as CustomEvent<{ config: unknown }>).detail.config);
+const weatherEditor = document.createElement('nspanel-weather-card-editor') as CardElement;
+weatherEditor.setConfig({});
+weatherEditor.hass = hass;
+weatherEditor.addEventListener('config-changed', (ev) => {
+  weatherCard.setConfig((ev as CustomEvent<{ config: unknown }>).detail.config);
 });
-document.getElementById('editor-root')!.append(editor);
+document.getElementById('editor-root')!.append(weatherEditor);
+
+const climateEditor = document.createElement('nspanel-climate-card-editor') as CardElement;
+climateEditor.setConfig(climateConfig);
+climateEditor.hass = hass;
+climateEditor.addEventListener('config-changed', (ev) => {
+  climateCard.setConfig((ev as CustomEvent<{ config: unknown }>).detail.config);
+});
+document.getElementById('climate-editor-root')!.append(climateEditor);
